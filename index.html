@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Qr generator</title>
+</head>
+<body>
+    <div class="container">
+        <input type="text" placeholder="Enter url here" id="qrText">
+        <div id="imgBox">
+            <img src="" alt="" id="qrImg">
+        </div>
+        <button onclick="GeneratorQR()">GenertorQR</button>
+    </div>
+
+    <script>
+        let qrImg = document.getElementById("qrImg")
+        let input = document.getElementById("qrText")
+        let imgBox = document.getElementById("imgBox")
+
+        function GeneratorQR(){
+            if(input.value.length>0){
+                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + input.value
+            }
+            else{
+                alert("please paste a link")
+                imgBox.style.display = none 
+            }
+        }
+    </script>
+</body>
+</html>
